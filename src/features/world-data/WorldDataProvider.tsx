@@ -10,10 +10,15 @@ import {
 } from "react";
 
 import { services as localServices } from "@/data/services/loadServices";
+import { worldHotspots } from "@/data/world/hotspots";
 import { buildRuntimeSceneRegistry, getTotalWorldHeightVh } from "@/engine/scene/runtimeSceneRegistry";
 import { sceneRegistry } from "@/engine/scene/sceneRegistry";
-import type { SceneDefinition, ServiceDefinition } from "@/engine/scene/types";
-import { fetchScenes, fetchServices } from "@/lib/api/client";
+import type {
+  InteractiveHotspot,
+  SceneDefinition,
+  ServiceDefinition,
+} from "@/engine/scene/types";
+import { fetchHotspots, fetchScenes, fetchServices } from "@/lib/api/client";
 
 type ServiceApiItem = ServiceDefinition;
 type SceneApiItem = {
@@ -22,6 +27,7 @@ type SceneApiItem = {
   heightVh: number;
   zIndex: number;
 };
+type HotspotApiItem = InteractiveHotspot;
 
 type WorldDataStatus = "loading" | "ready";
 type WorldDataSource = "local" | "mixed" | "api";
@@ -30,6 +36,8 @@ interface WorldDataContextValue {
   services: ServiceDefinition[];
   servicesById: Map<string, ServiceDefinition>;
   scenes: SceneDefinition[];
+  hotspots: InteractiveHotspot[];
+  hotspotsByScene: Map<string, InteractiveHotspot[]>;
   totalWorldHeightVh: number;
   status: WorldDataStatus;
   source: WorldDataSource;
@@ -41,6 +49,7 @@ const WorldDataContext = createContext<WorldDataContextValue | null>(null);
 export function WorldDataProvider({ children }: { children: ReactNode }) {
   const [apiServices, setApiServices] = useState<ServiceApiItem[] | null>(null);
   const [apiScenes, setApiScenes] = useState<SceneApiItem[] | null>(null);
+  const [apiHotspots, setApiHotspots] = useState<HotspotApiItem[] | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [status, setStatus] = useState<WorldDataStatus>("loading");
 
@@ -51,9 +60,10 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
       setStatus("loading");
       const nextErrors: string[] = [];
 
-      const [servicesResult, scenesResult] = await Promise.allSettled([
+      const [servicesResult, scenesResult, hotspotsResult] = await Promise.allSettled([
         fetchServices(),
         fetchScenes(),
+        fetchHotspots(),
       ]);
 
       if (cancelled) {
@@ -70,6 +80,12 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
         setApiScenes(scenesResult.value.items);
       } else {
         nextErrors.push("scenes: using local fallback");
+      }
+
+      if (hotspotsResult.status === "fulfilled") {
+        setApiHotspots(hotspotsResult.value.items);
+      } else {
+        nextErrors.push("hotspots: using local fallback");
       }
 
       setErrors(nextErrors);
@@ -93,32 +109,56 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
     [apiScenes],
   );
 
+  const hotspots = useMemo<InteractiveHotspot[]>(
+    () => (apiHotspots && apiHotspots.length > 0 ? apiHotspots : worldHotspots),
+    [apiHotspots],
+  );
+
+  const hotspotsByScene = useMemo(() => {
+    const sceneMap = new Map<string, InteractiveHotspot[]>();
+
+    hotspots.forEach((hotspot) => {
+      const bucket = sceneMap.get(hotspot.sceneId);
+      if (bucket) {
+        bucket.push(hotspot);
+        return;
+      }
+
+      sceneMap.set(hotspot.sceneId, [hotspot]);
+    });
+
+    return sceneMap;
+  }, [hotspots]);
+
   const source = useMemo<WorldDataSource>(() => {
     const hasApiServices = Boolean(apiServices && apiServices.length > 0);
     const hasApiScenes = Boolean(apiScenes && apiScenes.length > 0);
+    const hasApiHotspots = Boolean(apiHotspots && apiHotspots.length > 0);
 
-    if (hasApiServices && hasApiScenes) {
+    if (hasApiServices && hasApiScenes && hasApiHotspots) {
       return "api";
     }
 
-    if (hasApiServices || hasApiScenes) {
+    if (hasApiServices || hasApiScenes || hasApiHotspots) {
       return "mixed";
     }
 
     return "local";
-  }, [apiScenes, apiServices]);
+  }, [apiHotspots, apiScenes, apiServices]);
 
   const contextValue = useMemo<WorldDataContextValue>(
     () => ({
       services,
       servicesById: new Map(services.map((service) => [service.id, service])),
       scenes,
+      hotspots,
+      hotspotsByScene,
       totalWorldHeightVh: getTotalWorldHeightVh(scenes),
       status,
       source,
       errors,
     }),
-    [errors, scenes, services, source, status],
+    [errors, hotspots, hotspotsByScene, scenes, services, source, status],
   );
 
   return <WorldDataContext.Provider value={contextValue}>{children}</WorldDataContext.Provider>;

@@ -1,6 +1,8 @@
 import {
+  hotspotsApiResponseSchema,
   scenesApiResponseSchema,
   servicesApiResponseSchema,
+  type HotspotsApiResponse,
   type ScenesApiResponse,
   type ServicesApiResponse,
 } from "@/lib/api/contracts";
@@ -43,4 +45,8 @@ export function fetchServices(): Promise<ServicesApiResponse> {
 
 export function fetchScenes(): Promise<ScenesApiResponse> {
   return getJson("/api/scenes", (data) => scenesApiResponseSchema.parse(data));
+}
+
+export function fetchHotspots(): Promise<HotspotsApiResponse> {
+  return getJson("/api/hotspots", (data) => hotspotsApiResponseSchema.parse(data));
 }

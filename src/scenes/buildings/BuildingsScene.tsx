@@ -2,10 +2,10 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 
 import type { SceneComponentProps } from "@/engine/scene/types";
-import { buildingWindows } from "@/scenes/buildings/buildings.config";
+import { useWorldData } from "@/features/world-data/WorldDataProvider";
 import { InteractiveWindow } from "@/scenes/buildings/InteractiveWindow";
 import { useLifeTick } from "@/system/life/useLifeTick";
 import { useWorldStore } from "@/store/worldStore";
@@ -18,7 +18,12 @@ export function BuildingsScene({ sceneId, isActive }: SceneComponentProps) {
   const prefersReducedMotion = useWorldStore((state) => state.prefersReducedMotion);
   const isMobile = useWorldStore((state) => state.isMobile);
   const performanceTier = useWorldStore((state) => state.performanceTier);
+  const { hotspotsByScene } = useWorldData();
   const tick = useLifeTick(isMobile ? 2200 : 1400);
+  const sceneHotspots = useMemo(
+    () => hotspotsByScene.get(sceneId) ?? [],
+    [hotspotsByScene, sceneId],
+  );
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -70,7 +75,7 @@ export function BuildingsScene({ sceneId, isActive }: SceneComponentProps) {
             <span className={styles.panelTile} style={{ left: "79%", top: "18%" }} />
           </div>
 
-          {buildingWindows.map((hotspot) => (
+          {sceneHotspots.map((hotspot) => (
             <InteractiveWindow key={hotspot.id} hotspot={hotspot} tick={tick} />
           ))}
 

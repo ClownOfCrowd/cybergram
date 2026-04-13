@@ -28,5 +28,23 @@ export const scenesApiResponseSchema = z.object({
   items: z.array(sceneApiSchema),
 });
 
+export const hotspotApiSchema = z.object({
+  id: z.string(),
+  sceneId: z.string(),
+  serviceId: z.string(),
+  x: z.number(),
+  y: z.number(),
+  width: z.number(),
+  height: z.number(),
+  label: z.string(),
+});
+
+export const hotspotsApiResponseSchema = z.object({
+  version: z.literal("v1"),
+  generatedAt: z.string(),
+  items: z.array(hotspotApiSchema),
+});
+
 export type ServicesApiResponse = z.infer<typeof servicesApiResponseSchema>;
 export type ScenesApiResponse = z.infer<typeof scenesApiResponseSchema>;
+export type HotspotsApiResponse = z.infer<typeof hotspotsApiResponseSchema>;
