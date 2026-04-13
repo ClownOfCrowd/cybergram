@@ -1,0 +1,72 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.horizonGlow {
+  position: absolute;
+  left: 50%;
+  bottom: -16%;
+  width: min(140vw, 1500px);
+  height: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 204, 120, 0.6) 0%, rgba(255, 204, 120, 0.08) 52%, transparent 72%);
+  filter: blur(4px);
+}
+
+.cloudLayer,
+.starLayer,
+.propLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.cloud {
+  position: absolute;
+  width: 160px;
+  height: 36px;
+  background: linear-gradient(90deg, #f1f8ff, #c2dcf4);
+  border: 2px solid rgba(34, 43, 68, 0.2);
+  border-radius: 4px;
+  box-shadow: inset 0 -4px 0 rgba(40, 56, 92, 0.2);
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #f9f4d6;
+  box-shadow: 0 0 8px #fff2aa;
+}
+
+.prop {
+  position: absolute;
+  width: 68px;
+  height: 20px;
+  border: 2px solid #13203f;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #d67250, #de8852);
+  box-shadow: inset 0 -3px 0 #a04c30;
+}
+
+.prop::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: 6px;
+  width: 12px;
+  height: 6px;
+  background: #1a2038;
+}
+
+.firework {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffc857;
+  box-shadow: 0 0 12px #ffb25a;
+}

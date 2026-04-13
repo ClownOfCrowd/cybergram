@@ -1,0 +1,74 @@
+[
+  {
+    "id": "web-dev",
+    "title": "Web Development",
+    "shortDescription": "Landing pages, portals, and commerce frontends",
+    "category": "build",
+    "tags": ["frontend", "backend", "ecommerce"],
+    "details": "We build fast, conversion-oriented websites and web platforms with scalable architecture, analytics wiring, and SEO-ready structure."
+  },
+  {
+    "id": "apps",
+    "title": "Mobile Apps",
+    "shortDescription": "Cross-platform app products from MVP to scale",
+    "category": "build",
+    "tags": ["ios", "android", "react-native"],
+    "details": "From product discovery to release cycles, we deliver maintainable mobile apps with strong UX and telemetry."
+  },
+  {
+    "id": "marketing",
+    "title": "Digital Marketing",
+    "shortDescription": "Growth loops, funnels, and media strategy",
+    "category": "growth",
+    "tags": ["strategy", "funnels", "analytics"],
+    "details": "We design growth systems that align paid, organic, and lifecycle channels around measurable business outcomes."
+  },
+  {
+    "id": "ads",
+    "title": "Performance Ads",
+    "shortDescription": "Paid campaigns with disciplined optimization",
+    "category": "operations",
+    "tags": ["ppc", "meta", "google"],
+    "details": "Audience segmentation, creative testing, and bid optimization with transparent KPI dashboards."
+  },
+  {
+    "id": "seo",
+    "title": "Technical SEO",
+    "shortDescription": "Visibility architecture and search performance",
+    "category": "operations",
+    "tags": ["crawlability", "content", "schema"],
+    "details": "We fix indexability, structure content clusters, and improve technical health to raise qualified organic traffic."
+  },
+  {
+    "id": "content",
+    "title": "Content Systems",
+    "shortDescription": "Editorial pipelines for sustained demand",
+    "category": "operations",
+    "tags": ["editorial", "brand", "automation"],
+    "details": "Structured content operations that connect research, production, and distribution into repeatable flows."
+  },
+  {
+    "id": "crm",
+    "title": "CRM Integration",
+    "shortDescription": "Lead orchestration and retention workflows",
+    "category": "deep-tech",
+    "tags": ["automation", "hub", "retention"],
+    "details": "Pipeline design, lifecycle triggers, and unified customer views to improve conversion and retention metrics."
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity",
+    "shortDescription": "Hardening, audits, and incident readiness",
+    "category": "deep-tech",
+    "tags": ["audit", "hardening", "monitoring"],
+    "details": "Security baseline implementation, vulnerability management, and response playbooks for digital resilience."
+  },
+  {
+    "id": "backend",
+    "title": "Backend Systems",
+    "shortDescription": "APIs, integrations, and data workflows",
+    "category": "deep-tech",
+    "tags": ["api", "microservices", "queues"],
+    "details": "Reliable backend infrastructure with observability, fault isolation, and clear service-level architecture."
+  }
+]

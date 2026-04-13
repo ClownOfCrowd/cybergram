@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+
+import { InteractionManager } from "@/features/interaction/InteractionManager";
+import { ServicePopupProvider } from "@/features/popup/ServicePopupProvider";
+import { SceneHost } from "@/engine/scene/SceneHost";
+import { buildSceneMetrics } from "@/engine/scene/sceneMetrics";
+import { sceneRegistry, totalWorldHeightVh } from "@/engine/scene/sceneRegistry";
+import { ScrollEngineController } from "@/engine/scroll/ScrollEngineController";
+import { useTimeTheme } from "@/system/theme/useTimeTheme";
+import { useProgressEngine } from "@/system/progress/useProgressEngine";
+import { useWorldStore } from "@/store/worldStore";
+
+function HudPanel() {
+  const activeSceneId = useWorldStore((state) => state.activeSceneId);
+  const themeMode = useWorldStore((state) => state.themeMode);
+  const completion = useProgressEngine().completion;
+
+  return (
+    <aside className="pointer-events-none fixed left-3 top-3 z-[111] flex flex-col gap-2 rounded-sm border border-[#f6d082] bg-[#171325cc] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.09em] text-[#f8e5ae]">
+      <p>Scene: {activeSceneId}</p>
+      <p>Theme: {themeMode}</p>
+      <p>Viewed services: {completion.viewedCount}</p>
+    </aside>
+  );
+}
+
+export function WorldExperience() {
+  const [viewportHeight, setViewportHeight] = useState(1);
+  const setThemeMode = useWorldStore((state) => state.setThemeMode);
+
+  useTimeTheme(setThemeMode);
+
+  useEffect(() => {
+    const sync = () => setViewportHeight(Math.max(window.innerHeight, 1));
+    sync();
+    window.addEventListener("resize", sync, { passive: true });
+    return () => window.removeEventListener("resize", sync);
+  }, []);
+
+  const sceneMetrics = useMemo(
+    () => buildSceneMetrics(sceneRegistry, viewportHeight),
+    [viewportHeight],
+  );
+
+  const worldHeight = sceneMetrics.at(-1)?.endPx ?? viewportHeight;
+
+  return (
+    <div className="world-root">
+      <ServicePopupProvider>
+        <ScrollEngineController metrics={sceneMetrics} worldHeight={worldHeight} />
+        <SceneHost scenes={sceneRegistry} metrics={sceneMetrics} />
+        <HudPanel />
+        <InteractionManager />
+      </ServicePopupProvider>
+      <div aria-hidden className="pointer-events-none" style={{ height: `${totalWorldHeightVh}vh` }} />
+    </div>
+  );
+}

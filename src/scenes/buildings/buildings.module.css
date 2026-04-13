@@ -1,0 +1,43 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(84, 100, 144, 0.6) 0%, rgba(61, 72, 112, 0.9) 100%);
+}
+
+.skyline {
+  position: absolute;
+  inset: 0;
+}
+
+.tower {
+  position: absolute;
+  bottom: 0;
+  border: 3px solid #1f243e;
+  background: linear-gradient(180deg, #646d92 0%, #4b547b 100%);
+  box-shadow: inset -8px 0 0 #3a4267;
+}
+
+.street {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  border-top: 4px solid #27273d;
+  background: linear-gradient(180deg, #43445a 0%, #272838 100%);
+}
+
+.windowHint {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  border: 1px solid #f3cb79;
+  background: rgba(21, 14, 33, 0.8);
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f9e4ad;
+}
