@@ -10,6 +10,7 @@ export function buildSceneMetrics(
     const heightPx = Math.max(1, (scene.heightVh / 100) * viewportHeight);
     const metrics: SceneMetrics = {
       id: scene.id,
+      title: scene.title,
       startPx: cursorPx,
       endPx: cursorPx + heightPx,
       heightPx,

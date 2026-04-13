@@ -24,6 +24,7 @@ export interface InteractiveHotspot {
 
 export interface SceneMetrics {
   id: string;
+  title: string;
   startPx: number;
   endPx: number;
   heightPx: number;

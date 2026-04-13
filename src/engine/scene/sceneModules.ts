@@ -8,6 +8,10 @@ export const sceneModuleLoaders = {
 
 export type SceneId = keyof typeof sceneModuleLoaders;
 
+export function isSceneId(sceneId: string): sceneId is SceneId {
+  return sceneId in sceneModuleLoaders;
+}
+
 export function preloadSceneById(sceneId: SceneId) {
   const loader = sceneModuleLoaders[sceneId];
   if (!loader) {

@@ -9,14 +9,6 @@ interface SceneMiniMapProps {
   metrics: SceneMetrics[];
 }
 
-const sceneLabels: Record<string, string> = {
-  sky: "Небо",
-  buildings: "Дом",
-  yard: "Двор",
-  basement: "Подвалы",
-  hell: "Ад",
-};
-
 export function SceneMiniMap({ metrics }: SceneMiniMapProps) {
   const activeSceneId = useWorldStore((state) => state.activeSceneId);
   const sceneProgress = useWorldStore((state) => state.sceneProgress);
@@ -56,7 +48,7 @@ export function SceneMiniMap({ metrics }: SceneMiniMapProps) {
                 : "border-[#7f7394] bg-[#211934] text-[#c9b8df] hover:border-[#e8b665] hover:text-[#f8e4b0]",
             )}
           >
-            <span>{sceneLabels[scene.id] ?? scene.id}</span>
+            <span>{scene.title}</span>
             <span className="text-[9px] opacity-75 group-hover:opacity-100">{progress}%</span>
           </button>
         );

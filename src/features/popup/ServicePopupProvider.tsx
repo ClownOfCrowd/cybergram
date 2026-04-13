@@ -9,9 +9,9 @@ import {
   useState,
 } from "react";
 
-import { serviceMap } from "@/data/services/loadServices";
 import type { ServiceDefinition } from "@/engine/scene/types";
 import { ServicePopup } from "@/features/popup/ServicePopup";
+import { useWorldData } from "@/features/world-data/WorldDataProvider";
 
 interface ServicePopupContextValue {
   openService: (serviceId: string) => void;
@@ -22,6 +22,7 @@ const ServicePopupContext = createContext<ServicePopupContextValue | null>(null)
 
 export function ServicePopupProvider({ children }: { children: React.ReactNode }) {
   const [activeServiceId, setActiveServiceId] = useState<string | null>(null);
+  const { servicesById, source } = useWorldData();
 
   const closeService = useCallback(() => {
     setActiveServiceId(null);
@@ -62,14 +63,14 @@ export function ServicePopupProvider({ children }: { children: React.ReactNode }
 
   const activeService = activeServiceId
     ?
-      serviceMap.get(activeServiceId) ??
+      servicesById.get(activeServiceId) ??
       ({
         id: activeServiceId,
         title: activeServiceId,
         shortDescription: "Service details",
         category: "service",
         tags: ["runtime"],
-        details: "Service metadata is temporarily unavailable, but interaction works.",
+        details: `Service metadata is temporarily unavailable (${source} mode), but interaction works.`,
       } satisfies ServiceDefinition)
     : null;
 
