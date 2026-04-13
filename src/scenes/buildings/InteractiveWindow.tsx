@@ -33,6 +33,8 @@ export function InteractiveWindow({ hotspot, tick }: InteractiveWindowProps) {
     isMobile,
   });
 
+  const hitPadding = isMobile ? 1.25 : 0;
+
   return (
     <button
       type="button"
@@ -44,16 +46,23 @@ export function InteractiveWindow({ hotspot, tick }: InteractiveWindowProps) {
         isHovered && "scale-110 bg-[#ffd58a] shadow-[0_0_16px_rgba(255,206,112,0.85)]",
       )}
       style={{
-        left: `${hotspot.x}%`,
-        top: `${hotspot.y}%`,
-        width: `${hotspot.width}%`,
-        height: `${hotspot.height}%`,
+        left: `${hotspot.x - hitPadding}%`,
+        top: `${hotspot.y - hitPadding}%`,
+        width: `${hotspot.width + hitPadding * 2}%`,
+        height: `${hotspot.height + hitPadding * 2}%`,
         opacity: life.pulse,
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsHovered(true)}
       onBlur={() => setIsHovered(false)}
+      onTouchStart={() => {
+        setIsHovered(true);
+        if (navigator.vibrate) {
+          navigator.vibrate(8);
+        }
+      }}
+      onTouchEnd={() => setIsHovered(false)}
       onClick={() => {
         openService(hotspot.serviceId);
         markServiceOpened(hotspot.serviceId);

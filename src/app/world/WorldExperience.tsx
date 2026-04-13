@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { InteractionManager } from "@/features/interaction/InteractionManager";
+import { SceneMiniMap } from "@/features/navigation/SceneMiniMap";
+import { OnboardingGuide } from "@/features/onboarding/OnboardingGuide";
 import { ServicePopupProvider } from "@/features/popup/ServicePopupProvider";
 import type { SceneId } from "@/engine/scene/sceneModules";
 import { SceneHost } from "@/engine/scene/SceneHost";
@@ -71,7 +73,9 @@ export function WorldExperience() {
         <ScrollEngineController metrics={sceneMetrics} worldHeight={worldHeight} />
         <SceneHost scenes={sceneRegistry} metrics={sceneMetrics} />
         <HudPanel />
+        <SceneMiniMap metrics={sceneMetrics} />
         <InteractionManager />
+        <OnboardingGuide />
       </ServicePopupProvider>
       <div aria-hidden className="pointer-events-none" style={{ height: `${totalWorldHeightVh}vh` }} />
     </div>
