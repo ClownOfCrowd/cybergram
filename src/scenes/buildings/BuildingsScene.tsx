@@ -7,6 +7,7 @@ import { useLayoutEffect, useRef } from "react";
 import type { SceneComponentProps } from "@/engine/scene/types";
 import { buildingWindows } from "@/scenes/buildings/buildings.config";
 import { InteractiveWindow } from "@/scenes/buildings/InteractiveWindow";
+import { useLifeTick } from "@/system/life/useLifeTick";
 import { useWorldStore } from "@/store/worldStore";
 import styles from "@/scenes/buildings/buildings.module.css";
 
@@ -16,6 +17,8 @@ export function BuildingsScene({ sceneId, isActive }: SceneComponentProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useWorldStore((state) => state.prefersReducedMotion);
   const isMobile = useWorldStore((state) => state.isMobile);
+  const performanceTier = useWorldStore((state) => state.performanceTier);
+  const tick = useLifeTick(isMobile ? 2200 : 1400);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -25,12 +28,11 @@ export function BuildingsScene({ sceneId, isActive }: SceneComponentProps) {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        root.querySelectorAll("[data-tower]"),
+        root.querySelectorAll("[data-building-core]"),
         { y: 40 },
         {
           y: 0,
           ease: "none",
-          stagger: 0.08,
           scrollTrigger: {
             trigger: root,
             start: "top 85%",
@@ -39,29 +41,49 @@ export function BuildingsScene({ sceneId, isActive }: SceneComponentProps) {
           },
         },
       );
+
+      if (performanceTier !== "low") {
+        gsap.to(root.querySelectorAll('[data-life="pulse"]'), {
+          opacity: 0.45,
+          duration: 1.1,
+          yoyo: true,
+          repeat: -1,
+          stagger: 0.07,
+        });
+      }
     }, root);
 
     return () => ctx.revert();
-  }, [prefersReducedMotion]);
+  }, [performanceTier, prefersReducedMotion]);
 
   return (
     <div ref={rootRef} className={`${styles.scene} pixel-art`} data-scene={sceneId}>
       <div className={styles.skyline}>
-        <div className={styles.tower} data-tower style={{ left: "3%", width: "16%", height: "68%" }} />
-        <div className={styles.tower} data-tower style={{ left: "19%", width: "14%", height: "76%" }} />
-        <div className={styles.tower} data-tower style={{ left: "34%", width: "18%", height: "64%" }} />
-        <div className={styles.tower} data-tower style={{ left: "53%", width: "14%", height: "74%" }} />
-        <div className={styles.tower} data-tower style={{ left: "68%", width: "13%", height: "70%" }} />
-        <div className={styles.tower} data-tower style={{ left: "82%", width: "15%", height: "62%" }} />
+        <div className={styles.panelBuilding} data-building-core>
+          <div className={styles.panelRoof} />
+          <div className={styles.panelFrames} />
 
-        {buildingWindows.map((hotspot) => (
-          <InteractiveWindow key={hotspot.id} hotspot={hotspot} />
-        ))}
+          <div className={styles.panelSpriteLayer}>
+            <span className={styles.panelTile} style={{ left: "6%", top: "9%" }} />
+            <span className={styles.panelTile} style={{ left: "30%", top: "16%" }} />
+            <span className={styles.panelTile} style={{ left: "54%", top: "12%" }} />
+            <span className={styles.panelTile} style={{ left: "79%", top: "18%" }} />
+          </div>
+
+          {buildingWindows.map((hotspot) => (
+            <InteractiveWindow key={hotspot.id} hotspot={hotspot} tick={tick} />
+          ))}
+
+          <div className={styles.lifeDecor} data-life="pulse" style={{ left: "14%", top: "22%" }} />
+          <div className={styles.lifeDecor} data-life="pulse" style={{ left: "34%", top: "42%" }} />
+          <div className={styles.lifeDecor} data-life="pulse" style={{ left: "57%", top: "28%" }} />
+          <div className={styles.lifeDecor} data-life="pulse" style={{ left: "80%", top: "56%" }} />
+        </div>
       </div>
 
       <div className={styles.street} />
       <div className={styles.windowHint} style={{ opacity: isActive ? 1 : 0.5 }}>
-        {isMobile ? "tap windows" : "hover + click windows"}
+        {isMobile ? "тап по окнам" : "наведите и нажмите"}
       </div>
     </div>
   );

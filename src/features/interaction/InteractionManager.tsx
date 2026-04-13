@@ -16,6 +16,18 @@ export function InteractionManager() {
         : "Наводите и нажимайте на светящиеся окна";
     }
 
+    if (activeSceneId === "yard") {
+      return "Двор показывает ежедневные операционные процессы";
+    }
+
+    if (activeSceneId === "basement") {
+      return "Ниже расположены deep-tech зоны и теневая инфраструктура";
+    }
+
+    if (activeSceneId === "hell") {
+      return "Финальный слой: цена отсутствия цифровой системы";
+    }
+
     return "Прокручивайте вниз, чтобы исследовать уровни города";
   }, [activeSceneId, isMobile]);
 

@@ -1,0 +1,40 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(242, 120, 72, 0.16) 0%, transparent 34%),
+    linear-gradient(180deg, #1f0f13 0%, #13070a 100%);
+}
+
+.glow {
+  position: absolute;
+  inset-inline: 10%;
+  bottom: 18%;
+  height: 30%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(252, 96, 56, 0.12) 0%, rgba(238, 66, 34, 0.5) 100%);
+  filter: blur(2px);
+}
+
+.cta {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  width: min(92vw, 760px);
+  transform: translateX(-50%);
+  border: 2px solid #cf6e52;
+  background: rgba(29, 16, 18, 0.85);
+  padding: 18px;
+  text-align: center;
+  color: #ffd6b6;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5b89a;
+}

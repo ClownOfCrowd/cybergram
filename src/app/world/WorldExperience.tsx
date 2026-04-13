@@ -19,9 +19,9 @@ function HudPanel() {
 
   return (
     <aside className="pointer-events-none fixed left-3 top-3 z-[111] flex flex-col gap-2 rounded-sm border border-[#f6d082] bg-[#171325cc] px-3 py-2 text-[11px] font-bold uppercase tracking-[0.09em] text-[#f8e5ae]">
-      <p>Scene: {activeSceneId}</p>
-      <p>Theme: {themeMode}</p>
-      <p>Viewed services: {completion.viewedCount}</p>
+      <p>Сцена: {activeSceneId}</p>
+      <p>Тема: {themeMode}</p>
+      <p>Открыто сервисов: {completion.viewedCount}</p>
     </aside>
   );
 }

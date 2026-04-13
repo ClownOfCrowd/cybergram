@@ -2,8 +2,9 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 
+import { skyActors } from "@/data/world/skyActors";
 import type { SceneComponentProps } from "@/engine/scene/types";
 import { useWorldStore } from "@/store/worldStore";
 import styles from "@/scenes/sky/sky.module.css";
@@ -15,6 +16,17 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
   const prefersReducedMotion = useWorldStore((state) => state.prefersReducedMotion);
   const themeMode = useWorldStore((state) => state.themeMode);
   const performanceTier = useWorldStore((state) => state.performanceTier);
+  const isMobile = useWorldStore((state) => state.isMobile);
+
+  const actorList = useMemo(() => {
+    if (isMobile || performanceTier === "low") {
+      return skyActors
+        .filter((actor) => actor.kind === "bird" || actor.kind === "plane")
+        .slice(0, 3);
+    }
+
+    return skyActors;
+  }, [isMobile, performanceTier]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -24,7 +36,7 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
 
     const ctx = gsap.context(() => {
       const clouds = root.querySelectorAll("[data-cloud]");
-      const props = root.querySelectorAll("[data-prop]");
+      const actors = root.querySelectorAll("[data-actor]");
       const fireworks = root.querySelectorAll("[data-firework]");
 
       gsap.to(clouds, {
@@ -38,7 +50,7 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
         },
       });
 
-      gsap.to(props, {
+      gsap.to(actors, {
         xPercent: performanceTier === "low" ? -10 : -24,
         ease: "none",
         scrollTrigger: {
@@ -68,9 +80,9 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
     <div ref={rootRef} className={`${styles.scene} pixel-art`} data-scene={sceneId}>
       <div className={styles.horizonGlow} />
       <div className={styles.cloudLayer}>
-        <span className={styles.cloud} data-cloud style={{ left: "8%", top: "28%" }} />
+        <span className={`${styles.cloud} ${styles.cloudLarge}`} data-cloud style={{ left: "6%", top: "28%" }} />
         <span className={styles.cloud} data-cloud style={{ left: "48%", top: "22%" }} />
-        <span className={styles.cloud} data-cloud style={{ left: "74%", top: "35%" }} />
+        <span className={`${styles.cloud} ${styles.cloudSmall}`} data-cloud style={{ left: "74%", top: "35%" }} />
       </div>
 
       {themeMode === "night" ? (
@@ -83,8 +95,14 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
       ) : null}
 
       <div className={styles.propLayer}>
-        <span className={styles.prop} data-prop style={{ left: "10%", top: "18%" }} />
-        <span className={styles.prop} data-prop style={{ left: "68%", top: "12%" }} />
+        {actorList.map((actor) => (
+          <span
+            key={actor.id}
+            className={`${styles.actor} ${styles[actor.kind]}`}
+            data-actor
+            style={{ left: `${actor.left}%`, top: `${actor.top}%` }}
+          />
+        ))}
         {themeMode === "night" ? (
           <>
             <span className={styles.firework} data-firework style={{ left: "24%", top: "24%" }} />
@@ -98,7 +116,7 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
           CYBERGRAM WORLD
         </h1>
         <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2d2a44] md:text-sm">
-          Scroll to descend through the digital city layers
+          Прокручивайте вниз через слои живого цифрового города
         </p>
       </div>
 
@@ -106,7 +124,7 @@ export function SkyScene({ sceneId, progress }: SceneComponentProps) {
         className="absolute inset-x-0 bottom-2 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#2e2c4f]"
         style={{ opacity: 0.45 + progress * 0.55 }}
       >
-        Explore
+        Исследуйте
       </div>
     </div>
   );

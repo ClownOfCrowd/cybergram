@@ -27,16 +27,25 @@ export function ScrollEngineController({
   const serializedMetrics = useMemo(() => JSON.stringify(metrics), [metrics]);
 
   useEffect(() => {
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    setRuntimeProfile({
-      isMobile,
-      prefersReducedMotion,
-      performanceTier: getPerformanceTier(),
-    });
+    const syncProfile = () => {
+      setRuntimeProfile({
+        isMobile: mobileQuery.matches,
+        prefersReducedMotion: motionQuery.matches,
+        performanceTier: getPerformanceTier(),
+      });
+    };
+
+    syncProfile();
+    mobileQuery.addEventListener("change", syncProfile);
+    motionQuery.addEventListener("change", syncProfile);
+
+    return () => {
+      mobileQuery.removeEventListener("change", syncProfile);
+      motionQuery.removeEventListener("change", syncProfile);
+    };
   }, [setRuntimeProfile]);
 
   useEffect(() => {

@@ -13,6 +13,21 @@ const BuildingsScene = dynamic(
   },
 );
 
+const YardScene = dynamic(() => import("@/scenes/yard/YardScene").then((mod) => mod.YardScene), {
+  ssr: false,
+});
+
+const BasementScene = dynamic(
+  () => import("@/scenes/basement/BasementScene").then((mod) => mod.BasementScene),
+  {
+    ssr: false,
+  },
+);
+
+const HellScene = dynamic(() => import("@/scenes/hell/HellScene").then((mod) => mod.HellScene), {
+  ssr: false,
+});
+
 export const sceneRegistry: SceneDefinition[] = [
   {
     id: "sky",
@@ -24,30 +39,30 @@ export const sceneRegistry: SceneDefinition[] = [
   {
     id: "buildings",
     title: "Buildings",
-    heightVh: 180,
+    heightVh: 210,
     zIndex: 20,
     component: BuildingsScene,
   },
   {
     id: "yard",
     title: "Yard",
-    heightVh: 130,
+    heightVh: 160,
     zIndex: 30,
-    component: dynamic(() => Promise.resolve(() => null), { ssr: false }),
+    component: YardScene,
   },
   {
     id: "basement",
     title: "Basement",
-    heightVh: 120,
+    heightVh: 180,
     zIndex: 40,
-    component: dynamic(() => Promise.resolve(() => null), { ssr: false }),
+    component: BasementScene,
   },
   {
     id: "hell",
     title: "Hell",
-    heightVh: 120,
+    heightVh: 160,
     zIndex: 50,
-    component: dynamic(() => Promise.resolve(() => null), { ssr: false }),
+    component: HellScene,
   },
 ];
 

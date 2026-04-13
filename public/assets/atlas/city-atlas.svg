@@ -1,0 +1,32 @@
+<svg width="320" height="320" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="320" fill="#1f2338"/>
+  <rect x="0" y="0" width="64" height="64" fill="#f4c66b"/>
+  <rect x="64" y="0" width="64" height="64" fill="#9ab7db"/>
+  <rect x="128" y="0" width="64" height="64" fill="#d67f54"/>
+  <rect x="192" y="0" width="64" height="64" fill="#6ca9d6"/>
+  <rect x="256" y="0" width="64" height="64" fill="#5db26a"/>
+
+  <rect x="0" y="64" width="64" height="64" fill="#eddb9f"/>
+  <rect x="64" y="64" width="64" height="64" fill="#84d1d6"/>
+  <rect x="128" y="64" width="64" height="64" fill="#d892c2"/>
+  <rect x="192" y="64" width="64" height="64" fill="#88a6cc"/>
+  <rect x="256" y="64" width="64" height="64" fill="#c07f6d"/>
+
+  <rect x="0" y="128" width="64" height="64" fill="#4c5576"/>
+  <rect x="64" y="128" width="64" height="64" fill="#3d4768"/>
+  <rect x="128" y="128" width="64" height="64" fill="#65708f"/>
+  <rect x="192" y="128" width="64" height="64" fill="#4e5a79"/>
+  <rect x="256" y="128" width="64" height="64" fill="#7581a3"/>
+
+  <rect x="0" y="192" width="64" height="64" fill="#f0b26d"/>
+  <rect x="64" y="192" width="64" height="64" fill="#dce6fb"/>
+  <rect x="128" y="192" width="64" height="64" fill="#f6d387"/>
+  <rect x="192" y="192" width="64" height="64" fill="#cfdcf3"/>
+  <rect x="256" y="192" width="64" height="64" fill="#efc47d"/>
+
+  <rect x="0" y="256" width="64" height="64" fill="#2b3048"/>
+  <rect x="64" y="256" width="64" height="64" fill="#343b57"/>
+  <rect x="128" y="256" width="64" height="64" fill="#24293f"/>
+  <rect x="192" y="256" width="64" height="64" fill="#39415f"/>
+  <rect x="256" y="256" width="64" height="64" fill="#2e3551"/>
+</svg>

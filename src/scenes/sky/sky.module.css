@@ -34,6 +34,16 @@
   box-shadow: inset 0 -4px 0 rgba(40, 56, 92, 0.2);
 }
 
+.cloudSmall {
+  width: 112px;
+  height: 28px;
+}
+
+.cloudLarge {
+  width: 208px;
+  height: 44px;
+}
+
 .star {
   position: absolute;
   width: 4px;
@@ -69,4 +79,37 @@
   border-radius: 50%;
   border: 2px solid #ffc857;
   box-shadow: 0 0 12px #ffb25a;
+}
+
+.actor {
+  position: absolute;
+  border-radius: 2px;
+}
+
+.bird {
+  width: 14px;
+  height: 6px;
+  border: 1px solid #1a2035;
+  background: linear-gradient(90deg, #f4decc 0%, #cebaa7 100%);
+}
+
+.plane {
+  width: 42px;
+  height: 10px;
+  border: 2px solid #16233f;
+  background: linear-gradient(90deg, #c7d5f3 0%, #9fb6da 100%);
+}
+
+.rocket {
+  width: 12px;
+  height: 30px;
+  border: 2px solid #1a1e38;
+  background: linear-gradient(180deg, #f0f4fb 0%, #cad4eb 100%);
+}
+
+.satellite {
+  width: 22px;
+  height: 10px;
+  border: 2px solid #1b2242;
+  background: linear-gradient(90deg, #ffe193 0%, #f0b462 100%);
 }

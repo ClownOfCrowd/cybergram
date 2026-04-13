@@ -3,7 +3,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(84, 100, 144, 0.6) 0%, rgba(61, 72, 112, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(84, 100, 144, 0.5) 0%, rgba(61, 72, 112, 0.92) 100%);
 }
 
 .skyline {
@@ -11,12 +11,70 @@
   inset: 0;
 }
 
-.tower {
+.panelBuilding {
   position: absolute;
+  left: 50%;
   bottom: 0;
+  width: min(94vw, 980px);
+  height: 86%;
+  transform: translateX(-50%);
   border: 3px solid #1f243e;
-  background: linear-gradient(180deg, #646d92 0%, #4b547b 100%);
-  box-shadow: inset -8px 0 0 #3a4267;
+  background:
+    linear-gradient(180deg, #777f9e 0%, #636b89 38%, #525b77 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(18, 26, 43, 0.18) 0,
+      rgba(18, 26, 43, 0.18) 2px,
+      transparent 2px,
+      transparent 50px
+    );
+  box-shadow: inset -10px 0 0 #3f4665;
+}
+
+.panelRoof {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6%;
+  border-bottom: 2px solid #2d344f;
+  background: linear-gradient(180deg, #8a92ad 0%, #6e7794 100%);
+}
+
+.panelFrames {
+  position: absolute;
+  inset-inline: 0;
+  top: 8%;
+  bottom: 2%;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 11%,
+      rgba(23, 28, 43, 0.34) 11%,
+      rgba(23, 28, 43, 0.34) 12%
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent 12%,
+      rgba(20, 25, 38, 0.28) 12%,
+      rgba(20, 25, 38, 0.28) 13%
+    );
+}
+
+.panelSpriteLayer {
+  position: absolute;
+  inset-inline: 0;
+  top: 8%;
+  bottom: 2%;
+}
+
+.panelTile {
+  position: absolute;
+  width: 34px;
+  height: 22px;
+  border: 1px solid rgba(255, 205, 125, 0.42);
+  background: rgba(245, 206, 127, 0.16);
 }
 
 .street {
@@ -40,4 +98,26 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #f9e4ad;
+}
+
+.lifeDecor {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 196, 123, 0.75);
+  background: rgba(255, 211, 139, 0.65);
+  box-shadow: 0 0 12px rgba(255, 201, 118, 0.65);
+}
+
+@media (max-width: 767px) {
+  .panelBuilding {
+    width: 100vw;
+    height: 88%;
+  }
+
+  .windowHint {
+    right: 0.5rem;
+    top: 0.5rem;
+  }
 }
