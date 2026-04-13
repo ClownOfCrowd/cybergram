@@ -4,10 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 
 import { InteractionManager } from "@/features/interaction/InteractionManager";
 import { ServicePopupProvider } from "@/features/popup/ServicePopupProvider";
+import type { SceneId } from "@/engine/scene/sceneModules";
 import { SceneHost } from "@/engine/scene/SceneHost";
 import { buildSceneMetrics } from "@/engine/scene/sceneMetrics";
+import { getNeighborSceneIds, preloadSceneById } from "@/engine/scene/sceneModules";
 import { sceneRegistry, totalWorldHeightVh } from "@/engine/scene/sceneRegistry";
 import { ScrollEngineController } from "@/engine/scroll/ScrollEngineController";
+import { preloadSceneAtlas } from "@/assets/atlas/preloadAtlas";
 import { useTimeTheme } from "@/system/theme/useTimeTheme";
 import { useProgressEngine } from "@/system/progress/useProgressEngine";
 import { useWorldStore } from "@/store/worldStore";
@@ -29,6 +32,7 @@ function HudPanel() {
 export function WorldExperience() {
   const [viewportHeight, setViewportHeight] = useState(1);
   const setThemeMode = useWorldStore((state) => state.setThemeMode);
+  const activeSceneId = useWorldStore((state) => state.activeSceneId);
 
   useTimeTheme(setThemeMode);
 
@@ -38,6 +42,21 @@ export function WorldExperience() {
     window.addEventListener("resize", sync, { passive: true });
     return () => window.removeEventListener("resize", sync);
   }, []);
+
+  useEffect(() => {
+    const sceneIds = sceneRegistry.map((scene) => scene.id) as SceneId[];
+    const neighbors = getNeighborSceneIds(sceneIds, activeSceneId);
+
+    if (activeSceneId && sceneIds.includes(activeSceneId as SceneId)) {
+      preloadSceneById(activeSceneId as SceneId);
+      preloadSceneAtlas(activeSceneId as SceneId);
+    }
+
+    neighbors.forEach((sceneId) => {
+      preloadSceneById(sceneId);
+      preloadSceneAtlas(sceneId);
+    });
+  }, [activeSceneId]);
 
   const sceneMetrics = useMemo(
     () => buildSceneMetrics(sceneRegistry, viewportHeight),

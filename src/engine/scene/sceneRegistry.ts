@@ -1,30 +1,31 @@
 import dynamic from "next/dynamic";
 
+import { sceneModuleLoaders } from "@/engine/scene/sceneModules";
 import type { SceneDefinition } from "@/engine/scene/types";
 
-const SkyScene = dynamic(() => import("@/scenes/sky/SkyScene").then((mod) => mod.SkyScene), {
+const SkyScene = dynamic(() => sceneModuleLoaders.sky().then((mod) => mod.SkyScene), {
   ssr: false,
 });
 
 const BuildingsScene = dynamic(
-  () => import("@/scenes/buildings/BuildingsScene").then((mod) => mod.BuildingsScene),
+  () => sceneModuleLoaders.buildings().then((mod) => mod.BuildingsScene),
   {
     ssr: false,
   },
 );
 
-const YardScene = dynamic(() => import("@/scenes/yard/YardScene").then((mod) => mod.YardScene), {
+const YardScene = dynamic(() => sceneModuleLoaders.yard().then((mod) => mod.YardScene), {
   ssr: false,
 });
 
 const BasementScene = dynamic(
-  () => import("@/scenes/basement/BasementScene").then((mod) => mod.BasementScene),
+  () => sceneModuleLoaders.basement().then((mod) => mod.BasementScene),
   {
     ssr: false,
   },
 );
 
-const HellScene = dynamic(() => import("@/scenes/hell/HellScene").then((mod) => mod.HellScene), {
+const HellScene = dynamic(() => sceneModuleLoaders.hell().then((mod) => mod.HellScene), {
   ssr: false,
 });
 

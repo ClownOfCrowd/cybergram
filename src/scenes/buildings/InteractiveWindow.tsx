@@ -3,8 +3,8 @@
 import clsx from "clsx";
 import { useState } from "react";
 
-import { cityAtlas } from "@/assets/atlas/cityAtlas";
-import { resolveWindowLifeFrame } from "@/data/world/windowLife";
+import { sceneAtlases } from "@/assets/atlas/cityAtlas";
+import { getCurrentTimeBand, resolveWindowLifeFrame } from "@/data/world/windowLife";
 import type { InteractiveHotspot } from "@/engine/scene/types";
 import { useServicePopup } from "@/features/popup/ServicePopupProvider";
 import { Sprite } from "@/shared/sprite/Sprite";
@@ -21,8 +21,17 @@ export function InteractiveWindow({ hotspot, tick }: InteractiveWindowProps) {
   const { openService } = useServicePopup();
   const { markServiceOpened } = useProgressEngine();
   const themeMode = useWorldStore((state) => state.themeMode);
+  const performanceTier = useWorldStore((state) => state.performanceTier);
+  const isMobile = useWorldStore((state) => state.isMobile);
+  const timeBand = getCurrentTimeBand();
 
-  const life = resolveWindowLifeFrame(hotspot.serviceId, themeMode, tick);
+  const life = resolveWindowLifeFrame(hotspot.serviceId, {
+    themeMode,
+    tick,
+    timeBand,
+    isLowPerformance: performanceTier === "low",
+    isMobile,
+  });
 
   return (
     <button
@@ -51,8 +60,9 @@ export function InteractiveWindow({ hotspot, tick }: InteractiveWindowProps) {
       }}
     >
       <Sprite
-        atlas={cityAtlas}
+        atlas={sceneAtlases.buildings}
         frame={life.frame}
+        variant={isMobile ? "mobile" : "desktop"}
         className="absolute inset-0 h-full w-full"
         style={{ width: "100%", height: "100%", opacity: 0.88 }}
       />

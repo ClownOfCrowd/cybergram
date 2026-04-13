@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import type { AtlasDescriptor } from "@/assets/atlas/cityAtlas";
+import type { AtlasDescriptor, AtlasVariant } from "@/assets/atlas/cityAtlas";
 
 interface SpriteProps {
   atlas: AtlasDescriptor;
@@ -8,10 +8,13 @@ interface SpriteProps {
   className?: string;
   style?: CSSProperties;
   scale?: number;
+  variant?: AtlasVariant;
 }
 
-export function Sprite({ atlas, frame, className, style, scale = 1 }: SpriteProps) {
-  const meta = atlas.frames[frame];
+export function Sprite({ atlas, frame, className, style, scale = 1, variant = "desktop" }: SpriteProps) {
+  const resolvedFrame =
+    variant === "mobile" && atlas.mobileFrameMap?.[frame] ? atlas.mobileFrameMap[frame] : frame;
+  const meta = atlas.frames[resolvedFrame];
 
   if (!meta) {
     return null;
