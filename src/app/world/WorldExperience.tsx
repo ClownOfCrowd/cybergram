@@ -32,13 +32,7 @@ function HudPanel() {
 }
 
 export function WorldExperience() {
-  const [viewportHeight, setViewportHeight] = useState(() => {
-    if (typeof window === "undefined") {
-      return 1;
-    }
-
-    return Math.max(window.innerHeight, 1);
-  });
+  const [viewportHeight, setViewportHeight] = useState(1);
   const setThemeMode = useWorldStore((state) => state.setThemeMode);
   const activeSceneId = useWorldStore((state) => state.activeSceneId);
 
