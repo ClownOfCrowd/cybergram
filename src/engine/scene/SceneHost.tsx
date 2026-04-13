@@ -28,6 +28,7 @@ function SceneHostComponent({ scenes, metrics }: SceneHostProps) {
           return (
             <section
               key={scene.id}
+              data-testid={`scene-${scene.id}`}
               className="absolute left-0 w-full"
               style={{
                 top: `${sceneMetrics.startPx}px`,

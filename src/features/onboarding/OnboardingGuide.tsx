@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useWorldStore } from "@/store/worldStore";
 
@@ -13,13 +13,7 @@ const steps = [
 ];
 
 export function OnboardingGuide() {
-  const [isVisible, setIsVisible] = useState(() => {
-    if (typeof window === "undefined") {
-      return false;
-    }
-
-    return window.localStorage.getItem(ONBOARDING_KEY) !== "1";
-  });
+  const [isVisible, setIsVisible] = useState(false);
   const [step, setStep] = useState(0);
   const activeSceneId = useWorldStore((state) => state.activeSceneId);
   const isMobile = useWorldStore((state) => state.isMobile);
@@ -44,12 +38,26 @@ export function OnboardingGuide() {
     return "Добро пожаловать в Cybergram";
   }, [activeSceneId]);
 
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      const wasSeen = window.localStorage.getItem(ONBOARDING_KEY) === "1";
+      setIsVisible(!wasSeen);
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   if (!isVisible) {
     return null;
   }
 
   return (
-    <aside className="fixed bottom-4 left-1/2 z-[118] w-[min(94vw,460px)] -translate-x-1/2 rounded-sm border border-[#f2cf86] bg-[#171126eb] p-3 text-[#f9e8bc] shadow-[0_0_0_2px_rgba(249,202,113,0.2)]">
+    <aside
+      data-testid="onboarding-guide"
+      className="fixed bottom-4 left-1/2 z-[118] w-[min(94vw,460px)] -translate-x-1/2 rounded-sm border border-[#f2cf86] bg-[#171126eb] p-3 text-[#f9e8bc] shadow-[0_0_0_2px_rgba(249,202,113,0.2)]"
+    >
       <p className="text-[10px] font-black uppercase tracking-[0.14em] text-[#ffd485]">{contextualTitle}</p>
       <p className="mt-2 text-sm leading-relaxed">{steps[step]}</p>
 

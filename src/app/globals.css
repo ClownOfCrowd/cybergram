@@ -42,6 +42,32 @@ body[data-theme="night"] {
     linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
 }
 
+.world-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(30, 24, 50, 0.03) 0,
+      rgba(30, 24, 50, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  mix-blend-mode: multiply;
+}
+
+.world-root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 40%, transparent 56%, rgba(12, 8, 23, 0.22) 100%);
+}
+
 body[data-theme="night"] .world-root {
   background:
     radial-gradient(circle at 10% 12%, #8296ff26 0%, transparent 32%),

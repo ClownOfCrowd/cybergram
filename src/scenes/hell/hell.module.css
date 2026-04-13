@@ -38,3 +38,21 @@
   text-transform: uppercase;
   color: #f5b89a;
 }
+
+.crack {
+  position: absolute;
+  width: 120px;
+  height: 10px;
+  border-top: 2px solid rgba(242, 128, 80, 0.7);
+  border-bottom: 2px solid rgba(130, 42, 40, 0.8);
+  transform: skewX(-28deg);
+}
+
+.ember {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffb26c;
+  box-shadow: 0 0 10px #ff8752;
+}

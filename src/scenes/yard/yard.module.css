@@ -77,3 +77,20 @@
   border: 3px solid #23243b;
   background: linear-gradient(180deg, #626575 0%, #4a4c5d 100%);
 }
+
+.lampPool {
+  position: absolute;
+  width: 140px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 220, 151, 0.38) 0%, rgba(254, 220, 151, 0.06) 70%, transparent 100%);
+}
+
+.crowd {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  border: 1px solid #1c2133;
+  background: linear-gradient(180deg, #f4d7ab 0%, #8e5f42 40%, #402f3d 100%);
+  box-shadow: 12px 1px 0 -1px #53495d;
+}

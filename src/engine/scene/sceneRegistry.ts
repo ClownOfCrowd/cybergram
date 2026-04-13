@@ -1,33 +1,9 @@
-import dynamic from "next/dynamic";
-
-import { sceneModuleLoaders } from "@/engine/scene/sceneModules";
 import type { SceneDefinition } from "@/engine/scene/types";
-
-const SkyScene = dynamic(() => sceneModuleLoaders.sky().then((mod) => mod.SkyScene), {
-  ssr: false,
-});
-
-const BuildingsScene = dynamic(
-  () => sceneModuleLoaders.buildings().then((mod) => mod.BuildingsScene),
-  {
-    ssr: false,
-  },
-);
-
-const YardScene = dynamic(() => sceneModuleLoaders.yard().then((mod) => mod.YardScene), {
-  ssr: false,
-});
-
-const BasementScene = dynamic(
-  () => sceneModuleLoaders.basement().then((mod) => mod.BasementScene),
-  {
-    ssr: false,
-  },
-);
-
-const HellScene = dynamic(() => sceneModuleLoaders.hell().then((mod) => mod.HellScene), {
-  ssr: false,
-});
+import { BasementScene } from "@/scenes/basement/BasementScene";
+import { BuildingsScene } from "@/scenes/buildings/BuildingsScene";
+import { HellScene } from "@/scenes/hell/HellScene";
+import { SkyScene } from "@/scenes/sky/SkyScene";
+import { YardScene } from "@/scenes/yard/YardScene";
 
 export const sceneRegistry: SceneDefinition[] = [
   {

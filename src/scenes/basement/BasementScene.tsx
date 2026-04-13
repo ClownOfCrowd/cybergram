@@ -37,6 +37,9 @@ export function BasementScene({ sceneId }: SceneComponentProps) {
   return (
     <div ref={rootRef} className={`${styles.scene} pixel-art`} data-scene={sceneId}>
       <div className={styles.tunnel} />
+      <div className={styles.pipe} style={{ top: "14%" }} />
+      <div className={styles.pipe} style={{ top: "19%" }} />
+
       <div className={styles.room} data-room style={{ left: "4%" }}>
         <span className={styles.label}>Компьютерный клуб</span>
       </div>
@@ -46,6 +49,9 @@ export function BasementScene({ sceneId }: SceneComponentProps) {
       <div className={styles.room} data-room style={{ left: "68%" }}>
         <span className={styles.label}>Криминальная зона</span>
       </div>
+
+      <div className={styles.spark} style={{ left: "63%", top: "36%" }} />
+      <div className={styles.spark} style={{ left: "74%", top: "44%" }} />
 
       <div className="absolute left-1/2 top-8 -translate-x-1/2 text-center text-xs font-bold uppercase tracking-[0.16em] text-[#f0e6cd] md:text-sm">
         Подвалы: deep-tech и теневая инфраструктура

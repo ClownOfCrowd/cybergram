@@ -40,3 +40,22 @@
   text-transform: uppercase;
   color: #eeddb2;
 }
+
+.pipe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  border-top: 2px solid #151d31;
+  border-bottom: 2px solid #151d31;
+  background: linear-gradient(180deg, #7f8fb3 0%, #6d7b9d 100%);
+}
+
+.spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffc874;
+  box-shadow: 0 0 10px #ffc874;
+}

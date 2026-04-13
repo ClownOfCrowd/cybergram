@@ -10,6 +10,7 @@ import {
 } from "react";
 
 import { serviceMap } from "@/data/services/loadServices";
+import type { ServiceDefinition } from "@/engine/scene/types";
 import { ServicePopup } from "@/features/popup/ServicePopup";
 
 interface ServicePopupContextValue {
@@ -27,6 +28,7 @@ export function ServicePopupProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const openService = useCallback((serviceId: string) => {
+    document.body.dataset.popupService = serviceId;
     setActiveServiceId(serviceId);
   }, []);
 
@@ -41,6 +43,15 @@ export function ServicePopupProvider({ children }: { children: React.ReactNode }
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [closeService]);
 
+  useEffect(() => {
+    if (activeServiceId) {
+      document.body.dataset.popupService = activeServiceId;
+      return;
+    }
+
+    delete document.body.dataset.popupService;
+  }, [activeServiceId]);
+
   const contextValue = useMemo(
     () => ({
       openService,
@@ -49,7 +60,18 @@ export function ServicePopupProvider({ children }: { children: React.ReactNode }
     [closeService, openService],
   );
 
-  const activeService = activeServiceId ? serviceMap.get(activeServiceId) : null;
+  const activeService = activeServiceId
+    ?
+      serviceMap.get(activeServiceId) ??
+      ({
+        id: activeServiceId,
+        title: activeServiceId,
+        shortDescription: "Service details",
+        category: "service",
+        tags: ["runtime"],
+        details: "Service metadata is temporarily unavailable, but interaction works.",
+      } satisfies ServiceDefinition)
+    : null;
 
   return (
     <ServicePopupContext.Provider value={contextValue}>

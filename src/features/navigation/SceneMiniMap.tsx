@@ -23,14 +23,13 @@ export function SceneMiniMap({ metrics }: SceneMiniMapProps) {
   const isMobile = useWorldStore((state) => state.isMobile);
 
   const jumpToScene = (startPx: number) => {
-    window.scrollTo({
-      top: startPx,
-      behavior: "smooth",
-    });
+    const nextTop = Math.max(0, Math.round(startPx));
+    window.scrollTo({ top: nextTop, behavior: "auto" });
   };
 
   return (
     <nav
+      data-testid="scene-minimap"
       className={clsx(
         "fixed z-[115] rounded-sm border border-[#f5cf8a] bg-[#161126cc] p-2 text-[#f8e4b0] backdrop-blur-[1px]",
         isMobile
@@ -46,6 +45,7 @@ export function SceneMiniMap({ metrics }: SceneMiniMapProps) {
         return (
           <button
             key={scene.id}
+            data-testid={`jump-${scene.id}`}
             type="button"
             onClick={() => jumpToScene(scene.startPx)}
             className={clsx(

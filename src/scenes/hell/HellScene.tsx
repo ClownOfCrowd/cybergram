@@ -33,6 +33,14 @@ export function HellScene({ sceneId }: SceneComponentProps) {
 
   return (
     <div ref={rootRef} className={`${styles.scene} pixel-art`} data-scene={sceneId}>
+      <div className={styles.crack} style={{ left: "8%", top: "66%" }} />
+      <div className={styles.crack} style={{ left: "42%", top: "74%" }} />
+      <div className={styles.crack} style={{ left: "74%", top: "69%" }} />
+
+      <div className={styles.ember} data-glitch style={{ left: "17%", top: "23%" }} />
+      <div className={styles.ember} data-glitch style={{ left: "66%", top: "18%" }} />
+      <div className={styles.ember} data-glitch style={{ left: "82%", top: "41%" }} />
+
       <div className={styles.glow} data-glitch />
       <section className={styles.cta} data-glitch>
         <h2 className="text-2xl font-black uppercase tracking-[0.14em] md:text-4xl">Без системы будет ад</h2>

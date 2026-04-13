@@ -39,6 +39,8 @@ export function InteractiveWindow({ hotspot, tick }: InteractiveWindowProps) {
     <button
       type="button"
       aria-label={hotspot.label}
+      data-testid={`window-${hotspot.serviceId}`}
+      title={hotspot.label}
       className={clsx(
         "absolute rounded-[2px] border border-[#ffd38a] bg-[#f4ad4f] text-[0] transition-all duration-200",
         "min-h-5 min-w-5 touch-manipulation",

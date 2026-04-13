@@ -33,6 +33,10 @@ export function ServicePopup({ service, onClose }: ServicePopupProps) {
       />
       <article
         ref={cardRef}
+        data-testid="service-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-label={service.title}
         className="relative z-[121] w-full max-w-xl rounded-sm border-2 border-[#2f3558] bg-[#f5f3ec] p-5 text-[#1f1733] shadow-[0_0_0_4px_rgba(27,31,48,0.3)]"
       >
         <div className="mb-3 flex items-start justify-between gap-4">
