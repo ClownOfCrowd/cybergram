@@ -5,6 +5,8 @@ import {
   type HotspotsApiResponse,
   type ScenesApiResponse,
   type ServicesApiResponse,
+  type WorldContentApiResponse,
+  worldContentApiResponseSchema,
 } from "@/lib/api/contracts";
 
 const API_TIMEOUT_MS = 5000;
@@ -49,4 +51,8 @@ export function fetchScenes(): Promise<ScenesApiResponse> {
 
 export function fetchHotspots(): Promise<HotspotsApiResponse> {
   return getJson("/api/hotspots", (data) => hotspotsApiResponseSchema.parse(data));
+}
+
+export function fetchWorldContent(): Promise<WorldContentApiResponse> {
+  return getJson("/api/world-content", (data) => worldContentApiResponseSchema.parse(data));
 }

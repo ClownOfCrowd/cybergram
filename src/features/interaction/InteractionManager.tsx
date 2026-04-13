@@ -2,34 +2,23 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { useWorldData } from "@/features/world-data/WorldDataProvider";
 import { useWorldStore } from "@/store/worldStore";
 
 export function InteractionManager() {
   const activeSceneId = useWorldStore((state) => state.activeSceneId);
   const isMobile = useWorldStore((state) => state.isMobile);
+  const { content } = useWorldData();
   const [dismissedScenes, setDismissedScenes] = useState<string[]>([]);
 
   const hintText = useMemo(() => {
-    if (activeSceneId === "buildings") {
-      return isMobile
-        ? "Нажимайте на светящиеся окна"
-        : "Наводите и нажимайте на светящиеся окна";
+    const sceneHint = content.hints.byScene.find((item) => item.sceneId === activeSceneId);
+    if (!sceneHint) {
+      return content.hints.default;
     }
 
-    if (activeSceneId === "yard") {
-      return "Двор показывает ежедневные операционные процессы";
-    }
-
-    if (activeSceneId === "basement") {
-      return "Ниже расположены deep-tech зоны и теневая инфраструктура";
-    }
-
-    if (activeSceneId === "hell") {
-      return "Финальный слой: цена отсутствия цифровой системы";
-    }
-
-    return "Прокручивайте вниз, чтобы исследовать уровни города";
-  }, [activeSceneId, isMobile]);
+    return isMobile ? sceneHint.mobile ?? sceneHint.desktop : sceneHint.desktop;
+  }, [activeSceneId, content.hints.byScene, content.hints.default, isMobile]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {

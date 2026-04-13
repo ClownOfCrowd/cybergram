@@ -2,52 +2,33 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+import { useWorldData } from "@/features/world-data/WorldDataProvider";
 import { useWorldStore } from "@/store/worldStore";
-
-const ONBOARDING_KEY = "cybergram:onboarding:v2";
-
-const steps = [
-  "Прокручивайте вниз, чтобы погружаться по слоям города.",
-  "В сцене дома нажимайте на окна: внутри сервисы и истории.",
-  "Используйте мини-навигацию справа или внизу на мобиле для быстрых переходов.",
-];
 
 export function OnboardingGuide() {
   const [isVisible, setIsVisible] = useState(false);
   const [step, setStep] = useState(0);
+  const { content } = useWorldData();
   const activeSceneId = useWorldStore((state) => state.activeSceneId);
   const isMobile = useWorldStore((state) => state.isMobile);
+  const steps = content.onboarding.steps;
+  const onboardingKey = content.onboarding.storageKey;
 
   const contextualTitle = useMemo(() => {
-    if (activeSceneId === "buildings") {
-      return "Здесь начинается интерактив";
-    }
-
-    if (activeSceneId === "yard") {
-      return "Дворовой слой";
-    }
-
-    if (activeSceneId === "basement") {
-      return "Глубинный уровень";
-    }
-
-    if (activeSceneId === "hell") {
-      return "Финальный контраст";
-    }
-
-    return "Добро пожаловать в Cybergram";
-  }, [activeSceneId]);
+    const sceneTitle = content.titles.byScene.find((item) => item.sceneId === activeSceneId);
+    return sceneTitle?.title ?? content.titles.default;
+  }, [activeSceneId, content.titles.byScene, content.titles.default]);
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
-      const wasSeen = window.localStorage.getItem(ONBOARDING_KEY) === "1";
+      const wasSeen = window.localStorage.getItem(onboardingKey) === "1";
       setIsVisible(!wasSeen);
     });
 
     return () => {
       window.cancelAnimationFrame(frameId);
     };
-  }, []);
+  }, [onboardingKey]);
 
   if (!isVisible) {
     return null;
@@ -71,7 +52,7 @@ export function OnboardingGuide() {
             type="button"
             className="rounded-sm border border-[#7d7094] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#d2c3e8]"
             onClick={() => {
-              window.localStorage.setItem(ONBOARDING_KEY, "1");
+              window.localStorage.setItem(onboardingKey, "1");
               setIsVisible(false);
             }}
           >
@@ -83,7 +64,7 @@ export function OnboardingGuide() {
             className="rounded-sm border border-[#f3cd82] bg-[#3a2a57] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#ffe8b7]"
             onClick={() => {
               if (step >= steps.length - 1) {
-                window.localStorage.setItem(ONBOARDING_KEY, "1");
+                window.localStorage.setItem(onboardingKey, "1");
                 setIsVisible(false);
                 return;
               }

@@ -10,6 +10,7 @@ import {
 } from "react";
 
 import { services as localServices } from "@/data/services/loadServices";
+import { worldContent } from "@/data/world/content";
 import { worldHotspots } from "@/data/world/hotspots";
 import { buildRuntimeSceneRegistry, getTotalWorldHeightVh } from "@/engine/scene/runtimeSceneRegistry";
 import { sceneRegistry } from "@/engine/scene/sceneRegistry";
@@ -18,7 +19,8 @@ import type {
   SceneDefinition,
   ServiceDefinition,
 } from "@/engine/scene/types";
-import { fetchHotspots, fetchScenes, fetchServices } from "@/lib/api/client";
+import { fetchHotspots, fetchScenes, fetchServices, fetchWorldContent } from "@/lib/api/client";
+import type { WorldContentApiResponse } from "@/lib/api/contracts";
 
 type ServiceApiItem = ServiceDefinition;
 type SceneApiItem = {
@@ -28,6 +30,7 @@ type SceneApiItem = {
   zIndex: number;
 };
 type HotspotApiItem = InteractiveHotspot;
+type WorldContentApiItem = WorldContentApiResponse["item"];
 
 type WorldDataStatus = "loading" | "ready";
 type WorldDataSource = "local" | "mixed" | "api";
@@ -38,6 +41,7 @@ interface WorldDataContextValue {
   scenes: SceneDefinition[];
   hotspots: InteractiveHotspot[];
   hotspotsByScene: Map<string, InteractiveHotspot[]>;
+  content: WorldContentApiItem;
   totalWorldHeightVh: number;
   status: WorldDataStatus;
   source: WorldDataSource;
@@ -50,6 +54,7 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
   const [apiServices, setApiServices] = useState<ServiceApiItem[] | null>(null);
   const [apiScenes, setApiScenes] = useState<SceneApiItem[] | null>(null);
   const [apiHotspots, setApiHotspots] = useState<HotspotApiItem[] | null>(null);
+  const [apiContent, setApiContent] = useState<WorldContentApiItem | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [status, setStatus] = useState<WorldDataStatus>("loading");
 
@@ -60,10 +65,11 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
       setStatus("loading");
       const nextErrors: string[] = [];
 
-      const [servicesResult, scenesResult, hotspotsResult] = await Promise.allSettled([
+      const [servicesResult, scenesResult, hotspotsResult, contentResult] = await Promise.allSettled([
         fetchServices(),
         fetchScenes(),
         fetchHotspots(),
+        fetchWorldContent(),
       ]);
 
       if (cancelled) {
@@ -86,6 +92,12 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
         setApiHotspots(hotspotsResult.value.items);
       } else {
         nextErrors.push("hotspots: using local fallback");
+      }
+
+      if (contentResult.status === "fulfilled") {
+        setApiContent(contentResult.value.item);
+      } else {
+        nextErrors.push("content: using local fallback");
       }
 
       setErrors(nextErrors);
@@ -114,6 +126,11 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
     [apiHotspots],
   );
 
+  const content = useMemo<WorldContentApiItem>(
+    () => apiContent ?? worldContent,
+    [apiContent],
+  );
+
   const hotspotsByScene = useMemo(() => {
     const sceneMap = new Map<string, InteractiveHotspot[]>();
 
@@ -134,17 +151,18 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
     const hasApiServices = Boolean(apiServices && apiServices.length > 0);
     const hasApiScenes = Boolean(apiScenes && apiScenes.length > 0);
     const hasApiHotspots = Boolean(apiHotspots && apiHotspots.length > 0);
+    const hasApiContent = Boolean(apiContent);
 
-    if (hasApiServices && hasApiScenes && hasApiHotspots) {
+    if (hasApiServices && hasApiScenes && hasApiHotspots && hasApiContent) {
       return "api";
     }
 
-    if (hasApiServices || hasApiScenes || hasApiHotspots) {
+    if (hasApiServices || hasApiScenes || hasApiHotspots || hasApiContent) {
       return "mixed";
     }
 
     return "local";
-  }, [apiHotspots, apiScenes, apiServices]);
+  }, [apiContent, apiHotspots, apiScenes, apiServices]);
 
   const contextValue = useMemo<WorldDataContextValue>(
     () => ({
@@ -153,12 +171,13 @@ export function WorldDataProvider({ children }: { children: ReactNode }) {
       scenes,
       hotspots,
       hotspotsByScene,
+      content,
       totalWorldHeightVh: getTotalWorldHeightVh(scenes),
       status,
       source,
       errors,
     }),
-    [errors, hotspots, hotspotsByScene, scenes, services, source, status],
+    [content, errors, hotspots, hotspotsByScene, scenes, services, source, status],
   );
 
   return <WorldDataContext.Provider value={contextValue}>{children}</WorldDataContext.Provider>;
